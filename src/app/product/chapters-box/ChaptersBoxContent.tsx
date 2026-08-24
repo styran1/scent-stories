@@ -20,11 +20,11 @@ const features = [
 
 const tiers = [
   {
-    name: "Three Chapters", subtitle: "Past, Present & Future", price: "From $245", materials: "Walnut, brass fittings, suede lining",
+    name: "Three Chapters", subtitle: "Past, Present & Future", price: "₹14,999", materials: "Walnut, brass fittings, suede lining",
     features: ["3 personalized perfume bottles", "Walnut book box with table of contents", "Brass corner fittings", "Suede-lined compartments", "Chapter engravings (title + date)", "3 chapter icons", "Digital preview", "Complimentary consultation"],
   },
   {
-    name: "Five Chapters", subtitle: "Your Complete Story", price: "From $395", materials: "Walnut, leather spine, brass fittings", featured: true,
+    name: "Five Chapters", subtitle: "Your Complete Story", price: "₹24,999 onwards", materials: "Walnut, leather spine, brass fittings", featured: true,
     features: ["5 personalized perfume bottles", "Walnut book box with leather spine", "Brass corner fittings + clasp", "Suede-lined compartments", "Chapter engravings (title + date + icon)", "5 chapter icons", "Digital preview", "Complimentary consultation", "Priority production"],
   },
 ];

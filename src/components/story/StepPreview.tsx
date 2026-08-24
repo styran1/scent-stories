@@ -46,9 +46,9 @@ export function StepPreview() {
   };
 
   const budgetLabel: Record<string, string> = {
-    standard: "Standard (up to $150)",
-    premium: "Premium ($150–$350)",
-    luxury: "Luxury ($350+)",
+    standard: "Standard (up to ₹4,999)",
+    premium: "Premium (₹14,999)",
+    luxury: "Luxury (₹24,999+)",
   };
 
   return (

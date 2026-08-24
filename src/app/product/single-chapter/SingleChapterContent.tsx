@@ -43,7 +43,7 @@ export function SingleChapterContent() {
           <AnimatedSection>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
               <div><p className="font-serif text-2xl font-semibold text-text-primary">50ml</p><p className="text-text-muted text-sm mt-1">Premium fragrance</p></div>
-              <div><p className="font-serif text-2xl font-semibold text-text-primary">$85</p><p className="text-text-muted text-sm mt-1">Starting price</p></div>
+              <div><p className="font-serif text-2xl font-semibold text-text-primary">₹4,999</p><p className="text-text-muted text-sm mt-1">Starting price</p></div>
               <div><p className="font-serif text-2xl font-semibold text-text-primary">2 weeks</p><p className="text-text-muted text-sm mt-1">Made to order</p></div>
             </div>
           </AnimatedSection>

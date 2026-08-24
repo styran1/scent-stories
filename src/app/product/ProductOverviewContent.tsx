@@ -13,7 +13,7 @@ const products = [
     tagline: "One moment, one scent",
     description:
       "Begin with a single milestone. A beautifully bottled fragrance that captures one defining chapter of your story.",
-    price: "From $85",
+    price: "₹4,999",
     material: "Smoked amber glass, brass cap",
     badge: "Entry",
     badgeColor: "bg-sage/10 text-sage",
@@ -25,7 +25,7 @@ const products = [
     tagline: "Past, Present & Future",
     description:
       "Our signature three-chapter collection. A walnut book box housing three perfumes, each telling a different chapter.",
-    price: "From $245",
+    price: "₹14,999",
     material: "Walnut box, brass fittings, suede lining",
     badge: "Signature",
     badgeColor: "bg-brass/10 text-brass-dark",
@@ -38,7 +38,7 @@ const products = [
     tagline: "Your complete story",
     description:
       "Five chapters for a richer narrative. The full memoir in fragrance — with personalized engraving on every bottle.",
-    price: "From $395",
+    price: "₹24,999 onwards",
     material: "Walnut box, brass fittings, leather spine",
     badge: "Premium",
     imageSrc: "/images/products/chapters-box-open.png",

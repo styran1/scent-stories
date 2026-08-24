@@ -170,7 +170,7 @@ export function GiftContent() {
               <span className="text-brass">you&apos;ll ever give</span>
             </h2>
             <p className="mt-4 text-cream/50 max-w-lg mx-auto">
-              Starts at $85 for a Single Chapter, or $245 for a full Chapters Box.
+              Starts at ₹4,999 for a Single Chapter, or ₹14,999 for a full Chapters Box.
               Made to order, delivered in 2–3 weeks.
             </p>
             <div className="mt-8">

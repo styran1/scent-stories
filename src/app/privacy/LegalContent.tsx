@@ -19,7 +19,7 @@ const data = {
     sections: [
       { h: "Acceptance of Terms", t: "By using the Scent Stories website and services, you agree to be bound by these Terms of Service." },
       { h: "Products & Services", t: "All products are made to order. Due to the personalized nature, we cannot offer refunds on completed orders unless there is a defect." },
-      { h: "Pricing & Payment", t: "All prices are in USD. Payment is required at the time of order." },
+      { h: "Pricing & Payment", t: "All prices are in INR. Payment is required at the time of order." },
       { h: "Intellectual Property", t: "All content on this website is the property of Scent Stories and is protected by copyright law." },
       { h: "Governing Law", t: "These terms are governed by the laws of the State of New York." },
     ],
@@ -28,7 +28,7 @@ const data = {
     title: "Shipping & Returns",
     sections: [
       { h: "Production Time", t: "All products are made to order. Production takes 2-3 weeks. Express production (1 week) is available for an additional cost." },
-      { h: "Domestic Shipping", t: "We ship to all 50 US states. Shipping is complimentary on orders over 00." },
+      { h: "Domestic Shipping", t: "We ship to all 50 US states. Shipping is complimentary on orders over ₹5,000." },
       { h: "Returns & Exchanges", t: "Due to the personalized nature, we cannot accept returns on custom orders. Damaged or defective products can be replaced within 7 days of delivery." },
       { h: "Add a Chapter (Refills)", t: "Refill bottles ship within 1-2 weeks and include a new engraved nameplate matching your existing box." },
     ],

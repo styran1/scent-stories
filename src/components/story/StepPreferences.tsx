@@ -10,14 +10,14 @@ import { ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const budgetOptions = [
-  { value: "standard" as const, label: "Standard", price: "Up to $150", description: "Single Chapter or small box" },
-  { value: "premium" as const, label: "Premium", price: "$150–$350", description: "3-chapter Chapters Box" },
-  { value: "luxury" as const, label: "Luxury", price: "$350+", description: "5-chapter Extended Box" },
+  { value: "standard" as const, label: "Standard", price: "Up to ₹4,999", description: "Single Chapter or small box" },
+  { value: "premium" as const, label: "Premium", price: "₹14,999", description: "3-chapter Chapters Box" },
+  { value: "luxury" as const, label: "Luxury", price: "₹24,999+", description: "5-chapter Extended Box" },
 ];
 
 const timelineOptions = [
   { value: "standard" as const, label: "Standard", time: "2–3 weeks", description: "Worth the wait" },
-  { value: "express" as const, label: "Express", time: "1 week", description: "Rush production (+$50)" },
+  { value: "express" as const, label: "Express", time: "1 week", description: "Rush production (+₹500)" },
 ];
 
 export function StepPreferences() {
