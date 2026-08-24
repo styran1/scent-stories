@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { EmailVerification } from "@/components/ui/email-verification";
 import { CheckCircle, MessageCircle, Eye, Sparkles } from "lucide-react";
 
 const whatToExpect = [
@@ -28,15 +29,18 @@ const whatToExpect = [
     title: "Preview & Refine",
     description:
       "We'll create a digital mockup of your Chapters Box with proposed scents. Request changes until it's perfect.",
-    duration: "3–5 days after",
+    duration: "3-5 days after",
   },
 ];
 
 export function ConsultationContent() {
   const [submitted, setSubmitted] = useState(false);
+  const [emailVerified, setEmailVerified] = useState(false);
+  const [email, setEmail] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!emailVerified) return;
     setSubmitted(true);
   };
 
@@ -131,7 +135,24 @@ export function ConsultationContent() {
                     <label className="text-sm font-medium text-text-primary mb-1.5 block">
                       Email
                     </label>
-                    <Input type="email" placeholder="you@example.com" required />
+                    <Input
+                      type="email"
+                      placeholder="you@example.com"
+                      required
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        setEmailVerified(false);
+                      }}
+                    />
+                    {email && email.includes("@") && !emailVerified && (
+                      <div className="mt-3">
+                        <EmailVerification
+                          email={email}
+                          onVerified={() => setEmailVerified(true)}
+                        />
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -159,9 +180,20 @@ export function ConsultationContent() {
                   />
                 </div>
 
-                <Button type="submit" size="lg" className="w-full">
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full"
+                  disabled={!emailVerified}
+                >
                   Book Consultation
                 </Button>
+
+                {!emailVerified && email && email.includes("@") && (
+                  <p className="text-xs text-text-muted text-center">
+                    Please verify your email address before booking
+                  </p>
+                )}
 
                 <p className="text-text-muted text-xs text-center">
                   Free with every Chapters Box. 30-minute virtual or in-person session.

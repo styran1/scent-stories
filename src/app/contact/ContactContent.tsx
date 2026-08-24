@@ -5,13 +5,17 @@ import { AnimatedSection } from "@/components/shared/AnimatedSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { EmailVerification } from "@/components/ui/email-verification";
 import { Mail, Instagram, MapPin, Clock, CheckCircle } from "lucide-react";
 
 export function ContactContent() {
   const [submitted, setSubmitted] = useState(false);
+  const [emailVerified, setEmailVerified] = useState(false);
+  const [email, setEmail] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!emailVerified) return;
     setSubmitted(true);
   };
 
@@ -69,7 +73,7 @@ export function ContactContent() {
                     <div className="flex items-start gap-3 text-text-secondary">
                       <Clock size={18} className="text-brass mt-0.5" />
                       <span className="text-sm">
-                        Mon–Fri, 9am–6pm EST
+                        Mon-Fri, 9am-6pm EST
                         <br />
                         Usually respond within 24 hours
                       </span>
@@ -79,7 +83,7 @@ export function ContactContent() {
 
                 <div className="p-5 rounded-xl bg-brass/5 border border-brass/10">
                   <p className="text-sm font-medium text-text-primary">
-                    Custom & Wholesale Inquiries
+                    Custom &amp; Wholesale Inquiries
                   </p>
                   <p className="mt-1 text-text-muted text-xs leading-relaxed">
                     We welcome custom projects for corporate gifting, weddings,
@@ -119,7 +123,24 @@ export function ContactContent() {
                       <label className="text-sm font-medium text-text-primary mb-1.5 block">
                         Email
                       </label>
-                      <Input type="email" placeholder="you@example.com" required />
+                      <Input
+                        type="email"
+                        placeholder="you@example.com"
+                        required
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          setEmailVerified(false);
+                        }}
+                      />
+                      {email && email.includes("@") && !emailVerified && (
+                        <div className="mt-3">
+                          <EmailVerification
+                            email={email}
+                            onVerified={() => setEmailVerified(true)}
+                          />
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -141,9 +162,20 @@ export function ContactContent() {
                     />
                   </div>
 
-                  <Button type="submit" size="lg" className="w-full">
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="w-full"
+                    disabled={!emailVerified}
+                  >
                     Send Message
                   </Button>
+
+                  {!emailVerified && email && email.includes("@") && (
+                    <p className="text-xs text-text-muted text-center">
+                      Please verify your email address before sending
+                    </p>
+                  )}
                 </form>
               )}
             </AnimatedSection>

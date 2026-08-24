@@ -8,14 +8,16 @@ import { useStoryForm } from "@/lib/story-form-context";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { EmailVerification } from "@/components/ui/email-verification";
 import { ChevronLeft, CheckCircle, Send } from "lucide-react";
 import { motion } from "motion/react";
 
 export function StepBooking() {
   const { booking, setBooking, prevStep } = useStoryForm();
   const [submitted, setSubmitted] = useState(false);
+  const [emailVerified, setEmailVerified] = useState(false);
 
-  const { register, handleSubmit, formState: { errors, isSubmitting } } =
+  const { register, handleSubmit, watch, formState: { errors, isSubmitting } } =
     useForm<BookingFormData>({
       resolver: zodResolver(bookingSchema),
       defaultValues: booking ?? {
@@ -27,8 +29,10 @@ export function StepBooking() {
       },
     });
 
+  const emailValue = watch("email");
+
   const onSubmit = async (data: BookingFormData) => {
-    // Simulate API call
+    if (!emailVerified) return;
     await new Promise((resolve) => setTimeout(resolve, 1500));
     setBooking(data);
     setSubmitted(true);
@@ -106,6 +110,14 @@ export function StepBooking() {
           {errors.email && (
             <p className="mt-1 text-coral text-xs">{errors.email.message}</p>
           )}
+          {emailValue && emailValue.includes("@") && !emailVerified && (
+            <div className="mt-3">
+              <EmailVerification
+                email={emailValue}
+                onVerified={() => setEmailVerified(true)}
+              />
+            </div>
+          )}
         </div>
 
         <div>
@@ -137,7 +149,7 @@ export function StepBooking() {
           <Button type="button" variant="ghost" onClick={prevStep}>
             <ChevronLeft size={16} /> Back
           </Button>
-          <Button type="submit" size="lg" disabled={isSubmitting}>
+          <Button type="submit" size="lg" disabled={isSubmitting || !emailVerified}>
             {isSubmitting ? (
               "Sending..."
             ) : (
@@ -147,6 +159,11 @@ export function StepBooking() {
             )}
           </Button>
         </div>
+        {!emailVerified && emailValue && emailValue.includes("@") && (
+          <p className="text-xs text-text-muted text-center">
+            Please verify your email address before submitting
+          </p>
+        )}
       </form>
     </div>
   );
