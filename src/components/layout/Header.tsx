@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useSession, signOut } from "next-auth/react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -15,6 +16,7 @@ const navLinks = [
 ];
 
 export function Header() {
+  const { data: session } = useSession();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -55,11 +57,33 @@ export function Header() {
                   <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-brass transition-all duration-300 group-hover:w-full" />
                 </Link>
               ))}
-              <Link href="/book-consultation">
-                <Button variant="primary" size="sm">
-                  Book Consultation
-                </Button>
-              </Link>
+
+              {session ? (
+                <div className="flex items-center gap-4">
+                  <Link href="/dashboard">
+                    <Button variant="secondary" size="sm">
+                      Dashboard
+                    </Button>
+                  </Link>
+                  <button
+                    onClick={() => signOut({ callbackUrl: "/" })}
+                    className="text-sm text-text-secondary hover:text-text-primary transition-colors"
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              ) : (
+                <div className="flex items-center gap-4">
+                  <Link href="/login" className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
+                    Sign In
+                  </Link>
+                  <Link href="/book-consultation">
+                    <Button variant="primary" size="sm">
+                      Book Consultation
+                    </Button>
+                  </Link>
+                </div>
+              )}
             </nav>
 
             {/* Mobile Toggle */}
@@ -100,6 +124,23 @@ export function Header() {
                   Book Consultation
                 </Button>
               </Link>
+              {session ? (
+                <>
+                  <Link href="/dashboard" onClick={() => setMobileOpen(false)}>
+                    <Button variant="secondary" size="lg">Dashboard</Button>
+                  </Link>
+                  <button
+                    onClick={() => { setMobileOpen(false); signOut({ callbackUrl: "/" }); }}
+                    className="text-lg text-text-secondary hover:text-text-primary transition-colors"
+                  >
+                    Sign Out
+                  </button>
+                </>
+              ) : (
+                <Link href="/login" onClick={() => setMobileOpen(false)}>
+                  <Button variant="secondary" size="lg">Sign In</Button>
+                </Link>
+              )}
             </nav>
           </motion.div>
         )}
