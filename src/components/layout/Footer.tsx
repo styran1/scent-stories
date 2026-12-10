@@ -28,15 +28,15 @@ export function Footer() {
             <p className="text-cream/60 mb-6">
               Join us for early access, scent guides, and stories worth wearing.
             </p>
-            <form className="flex gap-2 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
+            <form className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
               <input
                 type="email"
                 placeholder="Your email address"
-                className="flex-1 h-12 px-4 rounded-lg bg-charcoal-light border border-cream/20 text-cream placeholder:text-cream/40 focus:outline-none focus:ring-2 focus:ring-brass text-sm"
+                className="flex-1 min-w-0 h-12 px-4 rounded-lg bg-charcoal-light border border-cream/20 text-cream placeholder:text-cream/40 focus:outline-none focus:ring-2 focus:ring-brass text-sm"
               />
               <button
                 type="submit"
-                className="h-12 px-6 rounded-lg bg-brass text-charcoal font-medium text-sm hover:bg-brass-light transition-colors cursor-pointer"
+                className="h-12 px-6 rounded-lg bg-brass text-charcoal font-medium text-sm hover:bg-brass-light transition-colors cursor-pointer shrink-0"
               >
                 Subscribe
               </button>

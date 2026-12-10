@@ -55,7 +55,7 @@ export function NewsletterCTA() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
                   required
-                  className="flex-1 h-12 px-4 rounded-lg bg-charcoal-light border border-cream/20 text-cream placeholder:text-cream/40 focus:outline-none focus:ring-2 focus:ring-brass text-sm"
+                  className="flex-1 min-w-0 h-12 px-4 rounded-lg bg-charcoal-light border border-cream/20 text-cream placeholder:text-cream/40 focus:outline-none focus:ring-2 focus:ring-brass text-sm"
                 />
                 <button
                   type="submit"

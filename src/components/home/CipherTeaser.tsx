@@ -18,13 +18,13 @@ export function CipherTeaser() {
   if (!edition) return null;
 
   return (
-    <section className="py-16 md:py-20 bg-cream-dark/40">
+    <section className="pt-16 md:pt-20 pb-4 md:pb-6 bg-cream-dark/40">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection>
           <div className="bg-charcoal text-cream rounded-2xl border border-brass/20 overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-2">
               {/* Left: story */}
-              <div className="p-8 md:p-12 flex flex-col">
+              <div className="p-6 sm:p-8 lg:p-12 flex flex-col">
                 <p className="text-brass text-[10px] uppercase tracking-[0.3em]">
                   Scent Cipher
                 </p>
@@ -66,7 +66,7 @@ export function CipherTeaser() {
               </div>
 
               {/* Right: edition card */}
-              <div className="border-t lg:border-t-0 lg:border-l border-brass/15 bg-charcoal-light p-8 md:p-12 flex flex-col justify-center">
+              <div className="border-t lg:border-t-0 lg:border-l border-brass/15 bg-charcoal-light p-6 sm:p-8 lg:p-12 flex flex-col justify-center">
                 <div className="flex items-center justify-between">
                   <p className="text-brass/70 text-[10px] uppercase tracking-[0.3em]">
                     Edition 001
