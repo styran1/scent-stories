@@ -1,14 +1,9 @@
-import { auth } from "@/lib/auth";
-import { NextResponse } from "next/server";
+import NextAuth from "next-auth";
+import { authConfig } from "@/auth.config";
 
-export default auth((req) => {
-  // Protect dashboard routes — redirect to login if not authenticated
-  if (!req.auth && req.nextUrl.pathname.startsWith("/dashboard")) {
-    const loginUrl = new URL("/login", req.nextUrl.origin);
-    loginUrl.searchParams.set("callbackUrl", req.nextUrl.pathname);
-    return NextResponse.redirect(loginUrl);
-  }
-});
+// Uses the edge-safe config so the database client stays out of the
+// middleware bundle.
+export default NextAuth(authConfig).auth;
 
 export const config = {
   matcher: ["/dashboard/:path*"],
