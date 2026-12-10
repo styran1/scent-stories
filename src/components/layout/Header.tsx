@@ -10,6 +10,8 @@ import { motion, AnimatePresence } from "motion/react";
 
 const navLinks = [
   { href: "/product", label: "Collection" },
+  { href: "/cipher", label: "Scent Cipher" },
+  { href: "/society", label: "Scent Society" },
   { href: "/build-your-story", label: "Build Your Story" },
   { href: "/gift", label: "Gift" },
   { href: "/about", label: "Our Story" },
@@ -46,7 +48,7 @@ export function Header() {
             </Link>
 
             {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center gap-8">
+            <nav className="hidden lg:flex items-center gap-5">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -88,7 +90,7 @@ export function Header() {
 
             {/* Mobile Toggle */}
             <button
-              className="md:hidden p-2 text-text-primary"
+              className="lg:hidden p-2 text-text-primary"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
             >
@@ -106,7 +108,7 @@ export function Header() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="fixed inset-0 z-40 bg-cream pt-20 md:hidden"
+            className="fixed inset-0 z-40 bg-cream pt-20 lg:hidden overflow-y-auto"
           >
             <nav className="flex flex-col items-center gap-8 p-8">
               {navLinks.map((link) => (
